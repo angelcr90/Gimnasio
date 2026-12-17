@@ -434,7 +434,108 @@ const BM={drop:{l:'Drop Set',c:'b-drop'},rp:{l:'Rest-Pause',c:'b-rp'},bi:{l:'Sup
 const TC={push:'#3B82F6',pull:'#10B981',legs:'#F59E0B',arms:'#EC4899'};
 const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
-// NUEVA RUTINA V11 — V-TAPER & ARM CODE (4 DÍAS: Martes / Jueves / Viernes / Sábado)
+// NUEVA RUTINA V12 — V-TAPER & ARM CODE (Evolución de V10, hipertrofia 8-15 reps)
+const V12_SESSIONS=[
+  {id:'v12_torso1',label:'TORSO 1',sub:'Pecho · Espalda Alta · Brazos',color:'#3B82F6',type:'push',secs:[
+    {l:'Biserie A — Pecho / Dorsal (4 vueltas)',ss:'BISERIE A · 4 VUELTAS · 30-45" ENTRE / 90-120" FINAL',ex:[
+      {id:'v12_t1a1',n:'Press banca plano multipower',aliases:['Press banca plano','Press banca plano barra'],s:'4x8-10',b:['bi'],
+       note:'RIR 1-2. Descanso 30-45" antes de pasar al Jalón.'},
+      {id:'v12_t1a2',n:'Jalón al pecho agarre prono ancho',aliases:['Jalon al pecho agarre prono ancho'],s:'4x8-10',b:['bi'],
+       note:'Excéntrica controlada, barra a la parte alta del pecho. Descanso 90-120" al acabar la vuelta.'},
+    ]},
+    {l:'Biserie B — Pecho Superior / Espalda Alta (3 vueltas)',ss:'BISERIE B · 3 VUELTAS · 30" ENTRE / 90" FINAL',ex:[
+      {id:'v12_t1b1',n:'Press inclinado con mancuernas',aliases:['Press inclinado mancuernas'],s:'3x8-10',b:['bi'],
+       note:'Énfasis pectoral superior. Descanso 30" antes de pasar al Remo.'},
+      {id:'v12_t1b2',n:'Remo Gironda polea baja',aliases:['Remo V en polea baja','Remo polea sentado agarre neutro estrecho'],s:'3x10-12',b:['bi'],
+       note:'Agarre ancho, codos abiertos y pausa 1" atrás para espalda alta. Descanso 90" al acabar.'},
+    ]},
+    {l:'Biserie C — Hombro Lateral / Posterior (3 vueltas)',ss:'BISERIE C · 3 VUELTAS · 15-20" ENTRE / 60-75" FINAL',ex:[
+      {id:'v12_t1c1',n:'Elevaciones laterales en polea baja',aliases:['Elevaciones laterales cable','Elevaciones laterales con mancuernas'],s:'3x12-15',b:['bi','drop'],
+       note:'DROP SET en la 3ª vuelta. Descanso 15-20" antes de Pájaros.'},
+      {id:'v12_t1c2',n:'Pájaros deltoides posterior',aliases:['Pajaros deltoides posterior'],s:'3x12-15',b:['bi'],
+       note:'Foco en deltoides posterior. Descanso 60-75" al acabar.'},
+    ]},
+    {l:'Biserie D — Brazos (3 vueltas)',ss:'BISERIE D · 3 VUELTAS · 15" ENTRE / 60" FINAL',ex:[
+      {id:'v12_t1d1',n:'Press francés barra Z',aliases:['Press francés mancuernas'],s:'3x10-12',b:['bi'],
+       note:'Controla la bajada detrás de la cabeza. Descanso 15" antes de Curl.'},
+      {id:'v12_t1d2',n:'Curl bíceps polea baja',aliases:['Curl bíceps barra Z','Curl cable polea baja unilateral'],s:'3x10-12',b:['bi'],
+       note:'Codos fijos. Descanso 60" al acabar.'},
+    ]},
+  ]},
+
+  {id:'v12_legs',label:'PIERNA COMPLETA',sub:'Sentadilla Libre & C10 Rápida',color:'#F59E0B',type:'legs',secs:[
+    {l:'Fuerza Hipertrofia — Tren Inferior',ex:[
+      {id:'v12_l1',n:'Sentadilla barra trasera',aliases:['Sentadilla multipower','Sentadilla hack en maquina'],s:'4x8-10',b:[],
+       note:'Sentadilla libre con barra (RIR 1-2). Descanso 2\'00-2\'30".'},
+      {id:'v12_l2',n:'Peso muerto rumano con barra multipower',aliases:['Peso muerto rumano'],s:'3x8-10',b:[],
+       note:'Foco en estiramiento de isquios, espalda neutra. Descanso 90-120".'},
+      {id:'v12_l3',n:'Sentadilla búlgara con mancuerna',aliases:['Búlgara mancuernas','Zancada mancuernas'],s:'3x10/lado',b:[],
+       note:'10 reps por pierna. Descanso 60-75".'},
+    ]},
+    {l:'Biserie D — Cuádriceps / Gemelo (3 vueltas)',ss:'BISERIE D · 3 VUELTAS · 15-20" ENTRE / 60-75" FINAL',ex:[
+      {id:'v12_l4',n:'Extensión de cuádriceps',aliases:['Extension cuadriceps maquina','Extensión cuádriceps máquina'],s:'3x12-15',b:['bi','rp'],
+       note:'Acople banco. REST-PAUSE en la 3ª serie. Descanso 15-20" antes de Gemelos.'},
+      {id:'v12_l5',n:'Gemelos en multipower',aliases:['Gemelos en multipower / prensa','Elevaciones gemelo en prensa o multipower'],s:'3x12-15',b:['bi'],
+       note:'Pausa 2" en estiramiento abajo. Descanso 60-75" al acabar.'},
+    ]},
+  ]},
+
+  {id:'v12_torso2',label:'TORSO 2',sub:'Hombro 3D · Dorsal (Sin brazos)',color:'#10B981',type:'pull',secs:[
+    {l:'Hombro Principal (Serie tradicional)',ex:[
+      {id:'v12_t2a',n:'Press militar en multipower',aliases:['Press militar sentado','Press militar barra'],s:'4x8-10',b:[],
+       note:'RIR 1-2. Descanso 90-120".'},
+    ]},
+    {l:'Biserie B — Dorsal / Pecho Superior (3 vueltas)',ss:'BISERIE B · 3 VUELTAS · 30" ENTRE / 90" FINAL',ex:[
+      {id:'v12_t2b1',n:'Remo en T agarre estrecho/neutro',aliases:['Remo en T agarre ancho'],s:'3x8-10',b:['bi'],
+       note:'Torso estable. Descanso 30" antes de Press inclinado.'},
+      {id:'v12_t2b2',n:'Press inclinado multipower',aliases:['Press inclinado con mancuernas'],s:'3x10-12',b:['bi'],
+       note:'RIR 1-2. Descanso 90" al acabar.'},
+    ]},
+    {l:'Biserie C — Amplitud & Densidad Dorsal (3 vueltas)',ss:'BISERIE C · 3 VUELTAS · 15-20" ENTRE / 60-75" FINAL',ex:[
+      {id:'v12_t2c1',n:'Pullover en polea alta con cuerda',aliases:['Pull-over en polea alta'],s:'3x12-15',b:['bi'],
+       note:'Estiramiento dorsal máximo. Descanso 15-20" antes de Remo.'},
+      {id:'v12_t2c2',n:'Remo V en polea baja',aliases:['Remo Gironda polea baja','Remo polea sentado agarre neutro estrecho'],s:'3x10-12',b:['bi'],
+       note:'Remo Gironda agarre cerrado (V-Bar), codos pegados al cuerpo. Descanso 60-75" al acabar.'},
+    ]},
+    {l:'Triserie D — Hombro 3D & Espalda Alta (3 vueltas)',ss:'TRISERIE D · 3 VUELTAS · 10-15" ENTRE / 60-75" FINAL',ex:[
+      {id:'v12_t2d1',n:'Elevaciones laterales mancuernas',aliases:['Elevaciones laterales con mancuernas','Elevaciones laterales mancuernas sentado'],s:'3x12-15',b:['tri'],
+       note:'De pie, estrictas. Descanso 10-15" antes de Face Pull.'},
+      {id:'v12_t2d2',n:'Face pulls con cuerda',aliases:['Facepull con cuerda polea alta'],s:'3x15',b:['tri'],
+       note:'Rotación externa hacia las orejas. Descanso 10-15" antes de Remo al mentón.'},
+      {id:'v12_t2d3',n:'Remo al mentón en cable',aliases:['Remo al mentón en polea'],s:'3x12',b:['tri'],
+       note:'Agarre medio/ancho para trapecio y deltoide lateral. Descanso 60-75" al acabar la ronda.'},
+    ]},
+  ]},
+
+  {id:'v12_arms',label:'ARM & CORE',sub:'Día 4 · Brazos Frescos & Core',color:'#EC4899',type:'arms',secs:[
+    {l:'Biserie A — Fuerza Hipertrofia Brazos (4 vueltas)',ss:'BISERIE A · 4 VUELTAS · 20-30" ENTRE / 75-90" FINAL',ex:[
+      {id:'v12_a1',n:'Press de banca agarre cerrado multipower',aliases:['Press cerrado barra'],s:'4x8-10',b:['bi'],
+       note:'Tríceps pesado. Descanso 20-30" antes de Curl.'},
+      {id:'v12_a2',n:'Curl barra Z predicador',aliases:['Curl predicador / Scott curl'],s:'4x10-12',b:['bi'],
+       note:'Codos fijos en el banco. Descanso 75-90" al acabar.'},
+    ]},
+    {l:'Biserie B — Estiramiento Máximo (3 vueltas)',ss:'BISERIE B · 3 VUELTAS · 15-20" ENTRE / 60-75" FINAL',ex:[
+      {id:'v12_a3',n:'Extensión overhead de tríceps tras nuca con cuerda',aliases:['Extensión overhead cable'],s:'3x10-12',b:['bi','drop'],
+       note:'DROP SET en la 3ª vuelta. Descanso 15-20" antes de Curl.'},
+      {id:'v12_a4',n:'Curl alterno mancuernas inclinado',aliases:['Curl inclinado con mancuernas'],s:'3x10-12',b:['bi','drop'],
+       note:'Banco a 45°. DROP SET en la 3ª vuelta. Descanso 60-75" al acabar.'},
+    ]},
+    {l:'Biserie C — Braquial & Bombeo Final (3 vueltas)',ss:'BISERIE C · 3 VUELTAS · 15" ENTRE / 60" FINAL',ex:[
+      {id:'v12_a5',n:'Curl martillo con mancuernas',aliases:['Curl martillo mancuernas'],s:'3x10-12',b:['bi'],
+       note:'Agarre neutro fuerte (antebrazo y braquial). Descanso 15" antes de Tríceps.'},
+      {id:'v12_a6',n:'Pushdown tríceps en polea',aliases:['Pushdown de tríceps con barra recta','Extensiones triceps polea alta'],s:'3x10-12',b:['bi'],
+       note:'Con cuerda, abriendo abajo. Descanso 60" al acabar.'},
+    ]},
+    {l:'Biserie D — Core (3 vueltas)',ss:'BISERIE D · 3 VUELTAS · 15" ENTRE / 45" FINAL',ex:[
+      {id:'v12_a7',n:'Crunch abdominal en polea alta',aliases:['Crunch cable polea alta'],s:'3x15-20',b:['bi'],
+       note:'Curva la columna sin tirar de cadera. Descanso 15" antes de Elevaciones.'},
+      {id:'v12_a8',n:'Elevaciones de piernas',aliases:['Elevaciones piernas colgado','Elevaciones de piernas colgado en barra'],s:'3x12-15',b:['bi'],
+       note:'Controlado o al fallo. Descanso 45" al acabar.'},
+    ]},
+  ]},
+];
+
+// RUTINA V11 — V-TAPER & ARM CODE (4 DÍAS: Martes / Jueves / Viernes / Sábado)
 const V11_SESSIONS=[
   {id:'v11_upper1',label:'UPPER POWER',sub:'Martes · Banca Libre + V-Taper',color:'#3B82F6',type:'push',secs:[
     {l:'Bloque A — Fuerza Principal (Serie Tradicional)',ex:[
@@ -646,7 +747,8 @@ const V9_SESSIONS=[
 
 // ═══════════════════════════════ CARPETAS DE RUTINAS ═══════════════════════════════
 const ROUTINES=[
-  {id:'vtaper_v11',label:'V-TAPER & ARM CODE (V11)',sub:'Activa · 4 días · Fuerza Libre + Superseries C10',icon:'⚡',sessions:V11_SESSIONS},
+  {id:'vtaper_v12',label:'V-TAPER & ARM CODE (V12)',sub:'Activa · 4 días · Hipertrofia 8-15 reps + Antagonistas',icon:'🔥',sessions:V12_SESSIONS},
+  {id:'vtaper_v11',label:'V-TAPER & ARM CODE (V11)',sub:'Archivada · 4 días · Fuerza Libre + Superseries C10',icon:'⚡',sessions:V11_SESSIONS},
   {id:'vtaper4d',label:'V-TAPER & ARM CODE (V10)',sub:'Archivada · 4 días · Multipower & Slide Bench',icon:'📁',sessions:SESSIONS},
   {id:'v9',label:'TORSO-PIERNA (V9)',sub:'Archivada · 5 días · Biseries antagonistas',icon:'🗂️',sessions:V9_SESSIONS},
 ];
@@ -733,8 +835,8 @@ let weightLog   = ld('weightLog',[]);
 let measLog     = ld('measLog',[]);
 let photoLog    = ld('photoLog',[]);
 let isDark      = ld('isDark',true);
-let curFolder   = ld('curFolder','vtaper_v11');
-let curSess     = ld('curSess','v11_upper1');
+let curFolder   = ld('curFolder','vtaper_v12');
+let curSess     = ld('curSess','v12_torso1');
 let activeSess  = ld('activeSess','');
 let curView     = 'train';
 let trainSubView= 'day';
@@ -751,11 +853,10 @@ let lastBackup  = ld('lastBackup','');
 let backupSnooze= ld('backupSnooze','');
 let autoRest    = ld('autoRest',true);
 let pgSelectedEx= '';
-
-if(!ld('v11_upgraded',false)){
-  curFolder='vtaper_v11'; sv('curFolder','vtaper_v11');
-  if(!activeSess){ curSess='v11_upper1'; sv('curSess','v11_upper1'); }
-  sv('v11_upgraded',true);
+if(!ld('v12_upgraded',false)){
+  curFolder='vtaper_v12'; sv('curFolder','vtaper_v12');
+  if(!activeSess){ curSess='v12_torso1'; sv('curSess','v12_torso1'); }
+  sv('v12_upgraded',true);
 }
 
 let stSec = ld('stSec',0), stStart = ld('stStart',0), stFixed = ld('stFixed',null), activeDate = ld('activeDate','');
@@ -2089,8 +2190,8 @@ window.importBackup=function(e){
       showConfirmModal('Restaurar Copia','¿Sustituir todos los datos actuales por los de esta copia de seguridad?','Restaurar',false,function(){
         Object.keys(parsed.data).forEach(k=>{if(BACKUP_KEYS.indexOf(k)>=0)localStorage.setItem('rv7_'+k,parsed.data[k]);});
         localStorage.setItem('rv7_activeSess',JSON.stringify(''));
-        localStorage.setItem('rv7_curFolder',JSON.stringify('vtaper_v11'));
-        localStorage.setItem('rv7_curSess',JSON.stringify('v11_upper1'));
+        localStorage.setItem('rv7_curFolder',JSON.stringify('vtaper_v12'));
+        localStorage.setItem('rv7_curSess',JSON.stringify('v12_torso1'));
         toast('Backup restaurado');setTimeout(()=>location.reload(),500);
       });
     }catch(err){toast('Error al leer JSON');}
